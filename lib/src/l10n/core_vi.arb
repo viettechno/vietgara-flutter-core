@@ -160,5 +160,7 @@
   "errorGoogleAlreadyLinked": "Tài khoản Google này đã liên kết với người dùng khác.",
   "errorGoogleLinkExists": "Đã có tài khoản Google liên kết. Hãy huỷ liên kết trước.",
   "errorGoogleNotLinked": "Chưa liên kết tài khoản Google.",
-  "errorGoogleSigninBlocked": "Đăng nhập Google đang tắt cho tài khoản này. Hãy liên kết tài khoản Google trong phần bảo mật."
+  "errorGoogleSigninBlocked": "Đăng nhập Google đang tắt cho tài khoản này. Hãy liên kết tài khoản Google trong phần bảo mật.",
+  "helpTooltip": "Trợ giúp",
+  "helpOpenFailed": "Không mở được hướng dẫn sử dụng. Hãy vào {url}."
 }

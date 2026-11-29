@@ -32,6 +32,7 @@ export 'src/auth/verify_email_page.dart';
 export 'src/config.dart';
 export 'src/error_text.dart';
 export 'src/format.dart';
+export 'src/help/help.dart';
 export 'src/invitations/invitation.dart';
 export 'src/invitations/invitation_providers.dart';
 export 'src/invitations/invitation_tile.dart';

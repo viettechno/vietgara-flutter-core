@@ -15,6 +15,9 @@ abstract final class AppConfig {
   /// The product's support mailbox (forwards to the company mailbox).
   static const supportEmail = 'support@vietgara.vn';
 
+  /// The public user guide (vietgara-help); Help opens its pages.
+  static const helpBaseUrl = 'https://help.vietgara.vn';
+
   /// Page size of the infinite lists.
   static const pageSize = 20;
 }

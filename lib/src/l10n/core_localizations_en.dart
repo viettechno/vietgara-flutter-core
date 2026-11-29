@@ -548,4 +548,12 @@ class CoreLocalizationsEn extends CoreLocalizations {
   @override
   String get errorGoogleSigninBlocked =>
       'Google sign-in is off for this account. Link a Google account in your security settings.';
+
+  @override
+  String get helpTooltip => 'Help';
+
+  @override
+  String helpOpenFailed(String url) {
+    return 'Could not open the user guide. Visit $url.';
+  }
 }
