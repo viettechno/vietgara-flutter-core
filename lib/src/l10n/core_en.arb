@@ -218,8 +218,16 @@
   "errorGoogleNotLinked": "No Google account is linked.",
   "errorGoogleSigninBlocked": "Google sign-in is off for this account. Link a Google account in your security settings.",
   "helpTooltip": "Help",
-  "helpOpenFailed": "Could not open the user guide. Visit help.vietgara.vn.",
   "@helpTooltip": {
     "description": "The Help action of an app bar: opens the user guide page of the screen."
+  },
+  "helpOpenFailed": "Could not open the user guide. Visit {url}.",
+  "@helpOpenFailed": {
+    "description": "Shown when no browser opened the user guide.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../config.dart';
 import '../l10n/core_localizations.dart';
+import '../widgets/common.dart';
 
 /// The guide page of a screen (FR-WEB-03): a route pattern and the page's
 /// path under [AppConfig.helpBaseUrl] (`<section>/<page>` of vietgara-help).
@@ -48,27 +49,49 @@ bool _matches(String pattern, List<String> path) {
 
 /// The Help action of an app bar: opens the guide page of the current
 /// screen in the browser.
-class HelpButton extends ConsumerWidget {
+class HelpButton extends ConsumerStatefulWidget {
   const HelpButton({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HelpButton> createState() => _HelpButtonState();
+}
+
+class _HelpButtonState extends ConsumerState<HelpButton> {
+  // A second tap while the browser opens does nothing.
+  bool _opening = false;
+
+  Future<void> _open() async {
+    if (_opening) return;
+    setState(() => _opening = true);
     final l10n = CoreLocalizations.of(context);
+    // The delegate's configuration has a URI even on the router's error
+    // page, where `state` throws.
+    final location =
+        GoRouter.maybeOf(
+          context,
+        )?.routerDelegate.currentConfiguration.uri.toString() ??
+        '/';
+    bool opened;
+    try {
+      opened = await ref.read(helpLauncherProvider)(
+        helpUri(ref.read(helpPagesProvider), location),
+      );
+    } on Object {
+      opened = false;
+    }
+    if (!mounted) return;
+    setState(() => _opening = false);
+    if (!opened) {
+      context.showMessage(l10n.helpOpenFailed(AppConfig.helpBaseUrl));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return IconButton(
       icon: const Icon(Icons.help_outline),
-      tooltip: l10n.helpTooltip,
-      onPressed: () async {
-        final router = GoRouter.maybeOf(context);
-        final location = router?.state.uri.toString() ?? '/';
-        final opened = await ref.read(helpLauncherProvider)(
-          helpUri(ref.read(helpPagesProvider), location),
-        );
-        if (!opened && context.mounted) {
-          ScaffoldMessenger.maybeOf(
-            context,
-          )?.showSnackBar(SnackBar(content: Text(l10n.helpOpenFailed)));
-        }
-      },
+      tooltip: CoreLocalizations.of(context).helpTooltip,
+      onPressed: _opening ? null : _open,
     );
   }
 }

@@ -553,6 +553,7 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get helpTooltip => 'Help';
 
   @override
-  String get helpOpenFailed =>
-      'Could not open the user guide. Visit help.vietgara.vn.';
+  String helpOpenFailed(String url) {
+    return 'Could not open the user guide. Visit $url.';
+  }
 }

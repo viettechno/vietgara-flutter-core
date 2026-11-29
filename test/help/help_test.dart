@@ -46,6 +46,7 @@ void main() {
     WidgetTester tester,
     String location, {
     bool opens = true,
+    bool crash = false,
   }) async {
     final opened = <Uri>[];
     final router = GoRouter(
@@ -64,6 +65,7 @@ void main() {
           helpPagesProvider.overrideWithValue(pages),
           helpLauncherProvider.overrideWithValue((uri) async {
             opened.add(uri);
+            if (crash) throw Exception('no browser');
             return opens;
           }),
         ],
@@ -86,10 +88,22 @@ void main() {
     expect(opened.single.path, '/bao-gia-sua-chua/gui-va-duyet-bao-gia/');
   });
 
+  testWidgets('a launcher that throws is said so too', (tester) async {
+    await tapHelp(tester, '/quotes/q1', crash: true);
+    expect(
+      find.text(
+        'Could not open the user guide. Visit https://help.vietgara.vn.',
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a guide that cannot be opened is said so', (tester) async {
     await tapHelp(tester, '/quotes/q1', opens: false);
     expect(
-      find.text('Could not open the user guide. Visit help.vietgara.vn.'),
+      find.text(
+        'Could not open the user guide. Visit https://help.vietgara.vn.',
+      ),
       findsOneWidget,
     );
   });

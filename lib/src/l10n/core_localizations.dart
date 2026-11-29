@@ -1070,11 +1070,11 @@ abstract class CoreLocalizations {
   /// **'Help'**
   String get helpTooltip;
 
-  /// No description provided for @helpOpenFailed.
+  /// Shown when no browser opened the user guide.
   ///
   /// In en, this message translates to:
-  /// **'Could not open the user guide. Visit help.vietgara.vn.'**
-  String get helpOpenFailed;
+  /// **'Could not open the user guide. Visit {url}.'**
+  String helpOpenFailed(String url);
 }
 
 class _CoreLocalizationsDelegate

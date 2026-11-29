@@ -553,6 +553,7 @@ class CoreLocalizationsVi extends CoreLocalizations {
   String get helpTooltip => 'Trợ giúp';
 
   @override
-  String get helpOpenFailed =>
-      'Không mở được hướng dẫn sử dụng. Hãy vào help.vietgara.vn.';
+  String helpOpenFailed(String url) {
+    return 'Không mở được hướng dẫn sử dụng. Hãy vào $url.';
+  }
 }

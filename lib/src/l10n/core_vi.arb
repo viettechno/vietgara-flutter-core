@@ -162,5 +162,5 @@
   "errorGoogleNotLinked": "Chưa liên kết tài khoản Google.",
   "errorGoogleSigninBlocked": "Đăng nhập Google đang tắt cho tài khoản này. Hãy liên kết tài khoản Google trong phần bảo mật.",
   "helpTooltip": "Trợ giúp",
-  "helpOpenFailed": "Không mở được hướng dẫn sử dụng. Hãy vào help.vietgara.vn."
+  "helpOpenFailed": "Không mở được hướng dẫn sử dụng. Hãy vào {url}."
 }
