@@ -60,38 +60,46 @@ class _HelpButtonState extends ConsumerState<HelpButton> {
   // A second tap while the browser opens does nothing.
   bool _opening = false;
 
-  Future<void> _open() async {
+  /// The location of the screen this button is on: the state of its own
+  /// route, so a screen opened with `context.push` names itself. Without one
+  /// (the router's error page, no GoRouter), the router's configuration.
+  static String _location(BuildContext context) {
+    try {
+      return GoRouterState.of(context).uri.toString();
+    } on GoError {
+      return GoRouter.maybeOf(
+            context,
+          )?.routerDelegate.currentConfiguration.uri.toString() ??
+          '/';
+    }
+  }
+
+  Future<void> _open(String location) async {
     if (_opening) return;
     setState(() => _opening = true);
     final l10n = CoreLocalizations.of(context);
-    // The delegate's configuration has a URI even on the router's error
-    // page, where `state` throws.
-    final location =
-        GoRouter.maybeOf(
-          context,
-        )?.routerDelegate.currentConfiguration.uri.toString() ??
-        '/';
+    final uri = helpUri(ref.read(helpPagesProvider), location);
     bool opened;
     try {
-      opened = await ref.read(helpLauncherProvider)(
-        helpUri(ref.read(helpPagesProvider), location),
-      );
-    } on Object {
+      opened = await ref.read(helpLauncherProvider)(uri);
+    } on Exception catch (error) {
+      debugPrint('help: could not open $uri: $error');
       opened = false;
     }
     if (!mounted) return;
     setState(() => _opening = false);
     if (!opened) {
-      context.showMessage(l10n.helpOpenFailed(AppConfig.helpBaseUrl));
+      context.showMessage(l10n.helpOpenFailed(uri.toString()));
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final location = _location(context);
     return IconButton(
       icon: const Icon(Icons.help_outline),
       tooltip: CoreLocalizations.of(context).helpTooltip,
-      onPressed: _opening ? null : _open,
+      onPressed: _opening ? null : () => _open(location),
     );
   }
 }
