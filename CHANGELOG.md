@@ -4,7 +4,7 @@ Versions are git tags (`vX.Y.Z`), following semantic versioning. Apps pin one in
 
 ## v0.13.1 — 2026-11-29
 
-- `HelpButton` on a screen pushed with `Navigator` (a `MaterialPageRoute`, not a GoRouter page) no longer freezes the app: `GoRouterState.of` loops forever there inside a `StatefulShellRoute` branch (go_router 18.1.4). Such a screen opens the guide page of the location under it.
+- `HelpButton` on a screen pushed with `Navigator` (a `MaterialPageRoute`, not a GoRouter page) no longer freezes the app: `GoRouterState.of` loops forever there inside a `StatefulShellRoute` branch (go_router 18.1.4). The button no longer uses it: on tap it reads the router's configuration (the screen on top of a `context.push`, else the router's location), so such a screen opens the guide page of the location under it.
 
 ## v0.13.0 — 2026-11-29
 

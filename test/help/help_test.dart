@@ -159,7 +159,7 @@ void main() {
   testWidgets('a screen pushed with Navigator in a shell opens the page of '
       'the location under it', (tester) async {
     // GoRouterState.of loops forever on a MaterialPageRoute inside a
-    // StatefulShellRoute branch (go_router 18.1.4): the button must not ask it.
+    // StatefulShellRoute branch (go_router 18.1.4): the button must not use it.
     final opened = <Uri>[];
     final router = GoRouter(
       initialLocation: '/quotes/q1',

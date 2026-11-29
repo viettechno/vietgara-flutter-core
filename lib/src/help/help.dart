@@ -60,32 +60,27 @@ class _HelpButtonState extends ConsumerState<HelpButton> {
   // A second tap while the browser opens does nothing.
   bool _opening = false;
 
-  /// The location of the screen this button is on: the state of its own
-  /// route, so a screen opened with `context.push` names itself. Null when
-  /// there is none (the router's error page, no GoRouter): the router's
-  /// configuration is read when Help is tapped. Also null on a route pushed
-  /// with `Navigator` (not a GoRouter page): `GoRouterState.of` loops forever
-  /// there when the route is in a shell branch (go_router 18.1.4), and the
-  /// location under it is the screen's.
-  static String? _routeLocation(BuildContext context) {
-    if (ModalRoute.of(context)?.settings is! Page<Object?>) return null;
-    try {
-      return GoRouterState.of(context).uri.toString();
-    } on Object {
-      return null;
-    }
+  /// The location of the screen shown, read from the router when Help is
+  /// tapped: the screen on top of a `context.push`, else the router's
+  /// location (also on its error page, and under a route pushed with
+  /// `Navigator`). Never `GoRouterState.of`: it loops forever on a route
+  /// GoRouter did not build inside a shell branch (go_router 18.1.4).
+  static String _location(BuildContext context) {
+    final matches = GoRouter.maybeOf(
+      context,
+    )?.routerDelegate.currentConfiguration;
+    if (matches == null) return '/';
+    return switch (matches.lastOrNull) {
+      final ImperativeRouteMatch pushed => pushed.matches.uri.toString(),
+      _ => matches.uri.toString(),
+    };
   }
 
-  Future<void> _open(String? routeLocation) async {
+  Future<void> _open() async {
     if (_opening) return;
     setState(() => _opening = true);
     final l10n = CoreLocalizations.of(context);
-    final location =
-        routeLocation ??
-        GoRouter.maybeOf(
-          context,
-        )?.routerDelegate.currentConfiguration.uri.toString() ??
-        '/';
+    final location = _location(context);
     final uri = helpUri(ref.read(helpPagesProvider), location);
     var opened = false;
     try {
@@ -102,11 +97,10 @@ class _HelpButtonState extends ConsumerState<HelpButton> {
 
   @override
   Widget build(BuildContext context) {
-    final location = _routeLocation(context);
     return IconButton(
       icon: const Icon(Icons.help_outline),
       tooltip: CoreLocalizations.of(context).helpTooltip,
-      onPressed: _opening ? null : () => _open(location),
+      onPressed: _opening ? null : _open,
     );
   }
 }
