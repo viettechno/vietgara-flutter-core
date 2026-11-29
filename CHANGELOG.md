@@ -2,6 +2,14 @@
 
 Versions are git tags (`vX.Y.Z`), following semantic versioning. Apps pin one in their `pubspec.yaml`; see the README.
 
+## v0.13.1 — 2026-11-29
+
+- `HelpButton` on a screen pushed with `Navigator` (a `MaterialPageRoute`, not a GoRouter page) no longer freezes the app: `GoRouterState.of` loops forever there inside a `StatefulShellRoute` branch (go_router 18.1.4). Such a screen opens the guide page of the location under it.
+
+## v0.13.0 — 2026-11-29
+
+- `HelpButton` opens the page of the user guide (`AppConfig.helpBaseUrl`, help.vietgara.vn) that matches the current screen, from the app's `helpPagesProvider` list of `(route pattern, guide page)`; the first match wins and anything else opens the guide home. `helpUri` does the matching; `helpLauncherProvider` opens the browser (overridable in tests). New dependency `url_launcher`. `AccountPage` and `InvitationsPage` have the button.
+
 ## v0.12.0 — 2026-11-26
 
 - `ApiClient.bytes` takes an optional JSON `body`, for the thermal and label prints of Release 13.0 (`POST …/escpos:print`, `POST …/part-labels:print`).
