@@ -220,6 +220,65 @@ void main() {
     expect(opened.single.path, '/bao-gia-sua-chua/gui-va-duyet-bao-gia/');
   });
 
+  testWidgets('a screen pushed in a shell branch opens its own page', (
+    tester,
+  ) async {
+    final opened = <Uri>[];
+    final router = GoRouter(
+      initialLocation: '/quotes',
+      routes: [
+        StatefulShellRoute.indexedStack(
+          builder: (_, _, shell) => shell,
+          branches: [
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: '/quotes',
+                  builder: (context, _) => Scaffold(
+                    body: TextButton(
+                      onPressed: () => context.push('/quotes/q1'),
+                      child: const Text('open'),
+                    ),
+                  ),
+                  routes: [
+                    GoRoute(
+                      path: ':quoteId',
+                      builder: (_, _) => Scaffold(
+                        appBar: AppBar(actions: const [HelpButton()]),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          helpPagesProvider.overrideWithValue(pages),
+          helpLauncherProvider.overrideWithValue((uri) async {
+            opened.add(uri);
+            return true;
+          }),
+        ],
+        child: MaterialApp.router(
+          routerConfig: router,
+          locale: const Locale('en'),
+          localizationsDelegates: CoreLocalizations.localizationsDelegates,
+          supportedLocales: CoreLocalizations.supportedLocales,
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Help'));
+    await tester.pump();
+    expect(opened.single.path, '/bao-gia-sua-chua/gui-va-duyet-bao-gia/');
+  });
+
   testWidgets('the error page of the router opens the page of its location', (
     tester,
   ) async {
