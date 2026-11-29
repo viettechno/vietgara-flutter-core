@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../api/api_exception.dart';
 import '../auth/session_controller.dart';
 import '../auth/user.dart';
+import '../help/help.dart';
 import '../validators.dart';
 import '../widgets/common.dart';
 import 'google_section.dart';
@@ -84,7 +85,10 @@ class _AccountPageState extends ConsumerState<AccountPage> {
     );
     final error = _error is ApiException ? _error as ApiException : null;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.accountTitle)),
+      appBar: AppBar(
+        title: Text(l10n.accountTitle),
+        actions: const [HelpButton()],
+      ),
       body: Form(
         key: _form,
         child: ListView(

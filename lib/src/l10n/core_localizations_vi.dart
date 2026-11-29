@@ -548,4 +548,11 @@ class CoreLocalizationsVi extends CoreLocalizations {
   @override
   String get errorGoogleSigninBlocked =>
       'Đăng nhập Google đang tắt cho tài khoản này. Hãy liên kết tài khoản Google trong phần bảo mật.';
+
+  @override
+  String get helpTooltip => 'Trợ giúp';
+
+  @override
+  String get helpOpenFailed =>
+      'Không mở được hướng dẫn sử dụng. Hãy vào help.vietgara.vn.';
 }

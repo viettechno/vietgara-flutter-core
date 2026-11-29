@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../help/help.dart';
 import '../widgets/common.dart';
 import 'invitation_providers.dart';
 import 'invitation_tile.dart';
@@ -16,7 +17,10 @@ class InvitationsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final invitations = ref.watch(pendingInvitationsProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(context.coreL10n.invitationsTitle)),
+      appBar: AppBar(
+        title: Text(context.coreL10n.invitationsTitle),
+        actions: const [HelpButton()],
+      ),
       body: RefreshIndicator(
         onRefresh: () => ref.refresh(pendingInvitationsProvider.future),
         child: AsyncBody(

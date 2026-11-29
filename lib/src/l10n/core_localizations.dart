@@ -1063,6 +1063,18 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Google sign-in is off for this account. Link a Google account in your security settings.'**
   String get errorGoogleSigninBlocked;
+
+  /// The Help action of an app bar: opens the user guide page of the screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get helpTooltip;
+
+  /// No description provided for @helpOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the user guide. Visit help.vietgara.vn.'**
+  String get helpOpenFailed;
 }
 
 class _CoreLocalizationsDelegate
