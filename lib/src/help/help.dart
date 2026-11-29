@@ -61,41 +61,44 @@ class _HelpButtonState extends ConsumerState<HelpButton> {
   bool _opening = false;
 
   /// The location of the screen this button is on: the state of its own
-  /// route, so a screen opened with `context.push` names itself. Without one
-  /// (the router's error page, no GoRouter), the router's configuration.
-  static String _location(BuildContext context) {
+  /// route, so a screen opened with `context.push` names itself. Null when
+  /// there is none (the router's error page, no GoRouter): the router's
+  /// configuration is read when Help is tapped.
+  static String? _routeLocation(BuildContext context) {
     try {
       return GoRouterState.of(context).uri.toString();
-    } on GoError {
-      return GoRouter.maybeOf(
-            context,
-          )?.routerDelegate.currentConfiguration.uri.toString() ??
-          '/';
+    } on Object {
+      return null;
     }
   }
 
-  Future<void> _open(String location) async {
+  Future<void> _open(String? routeLocation) async {
     if (_opening) return;
     setState(() => _opening = true);
     final l10n = CoreLocalizations.of(context);
+    final location =
+        routeLocation ??
+        GoRouter.maybeOf(
+          context,
+        )?.routerDelegate.currentConfiguration.uri.toString() ??
+        '/';
     final uri = helpUri(ref.read(helpPagesProvider), location);
-    bool opened;
+    var opened = false;
     try {
       opened = await ref.read(helpLauncherProvider)(uri);
-    } on Exception catch (error) {
+    } on Object catch (error) {
       debugPrint('help: could not open $uri: $error');
-      opened = false;
+    } finally {
+      if (mounted) setState(() => _opening = false);
     }
-    if (!mounted) return;
-    setState(() => _opening = false);
-    if (!opened) {
+    if (!opened && mounted) {
       context.showMessage(l10n.helpOpenFailed(uri.toString()));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final location = _location(context);
+    final location = _routeLocation(context);
     return IconButton(
       icon: const Icon(Icons.help_outline),
       tooltip: CoreLocalizations.of(context).helpTooltip,

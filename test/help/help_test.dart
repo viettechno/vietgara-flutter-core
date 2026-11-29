@@ -155,4 +155,42 @@ void main() {
     await tester.pump();
     expect(opened.single.path, '/bao-gia-sua-chua/gui-va-duyet-bao-gia/');
   });
+
+  testWidgets('the error page of the router opens the page of its location', (
+    tester,
+  ) async {
+    final opened = <Uri>[];
+    final router = GoRouter(
+      initialLocation: '/quotes/bad/x',
+      routes: [GoRoute(path: '/', builder: (_, _) => const SizedBox())],
+      errorBuilder: (_, _) =>
+          Scaffold(appBar: AppBar(actions: const [HelpButton()])),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          helpPagesProvider.overrideWithValue(pages),
+          helpLauncherProvider.overrideWithValue((uri) async {
+            opened.add(uri);
+            throw UnimplementedError('no launcher');
+          }),
+        ],
+        child: MaterialApp.router(
+          routerConfig: router,
+          locale: const Locale('en'),
+          localizationsDelegates: CoreLocalizations.localizationsDelegates,
+          supportedLocales: CoreLocalizations.supportedLocales,
+        ),
+      ),
+    );
+    await tester.tap(find.byTooltip('Help'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(opened.single.path, '/bao-gia-sua-chua/gui-va-duyet-bao-gia/');
+    expect(
+      tester.widget<IconButton>(find.byType(IconButton)).onPressed,
+      isNotNull,
+      reason: 'an Error does not lock the button',
+    );
+  });
 }
