@@ -55,6 +55,7 @@ String errorText(CoreLocalizations l10n, Object? error) {
     'GARAGE_INACTIVE' => l10n.errorGarageInactive,
     'SUBSCRIPTION_SUSPENDED' => l10n.errorSubscriptionSuspended,
     'SUBSCRIPTION_READ_ONLY' => l10n.errorSubscriptionReadOnly,
+    'FEATURE_NOT_IN_PLAN' => l10n.errorFeatureNotInPlan,
     'PLAN_LIMIT_REACHED' => l10n.errorPlanLimitReached,
     'PLAN_NOT_AVAILABLE' => l10n.errorPlanNotAvailable,
     'PLAN_HAS_SUBSCRIBERS' => l10n.errorPlanHasSubscribers,

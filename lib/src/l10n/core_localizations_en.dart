@@ -21,6 +21,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get actionCancel => 'Cancel';
 
   @override
+  String get actionChangePlan => 'Change plan';
+
+  @override
   String get actionConfirm => 'Confirm';
 
   @override
@@ -56,6 +59,10 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get errorEmailTaken => 'This e-mail is already registered.';
+
+  @override
+  String get errorFeatureNotInPlan =>
+      'This feature is not included in your plan.';
 
   @override
   String get errorFailedPrecondition => 'This cannot be done right now.';
@@ -154,6 +161,18 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get errorValidation => 'Please check the highlighted information.';
+
+  @override
+  String get featureAskOwner => 'Ask the garage owner to change the plan.';
+
+  @override
+  String get featureInventory => 'Inventory';
+
+  @override
+  String get featureReceivables => 'Receivables and payables';
+
+  @override
+  String get featureReports => 'Reports';
 
   @override
   String get fieldEmail => 'E-mail';

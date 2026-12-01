@@ -39,6 +39,8 @@ export 'src/invitations/invitation_tile.dart';
 export 'src/invitations/invitations_page.dart';
 export 'src/invitations/invitations_repository.dart';
 export 'src/l10n/core_localizations.dart';
+export 'src/license/feature_gate.dart';
+export 'src/license/plan_features.dart';
 export 'src/locale_controller.dart';
 export 'src/providers.dart';
 export 'src/share_origin.dart';

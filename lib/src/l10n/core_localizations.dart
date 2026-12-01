@@ -122,6 +122,12 @@ abstract class CoreLocalizations {
   /// **'Cancel'**
   String get actionCancel;
 
+  /// No description provided for @actionChangePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Change plan'**
+  String get actionChangePlan;
+
   /// No description provided for @actionConfirm.
   ///
   /// In en, this message translates to:
@@ -193,6 +199,12 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'This e-mail is already registered.'**
   String get errorEmailTaken;
+
+  /// No description provided for @errorFeatureNotInPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is not included in your plan.'**
+  String get errorFeatureNotInPlan;
 
   /// No description provided for @errorFailedPrecondition.
   ///
@@ -367,6 +379,30 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Please check the highlighted information.'**
   String get errorValidation;
+
+  /// No description provided for @featureAskOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the garage owner to change the plan.'**
+  String get featureAskOwner;
+
+  /// No description provided for @featureInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get featureInventory;
+
+  /// No description provided for @featureReceivables.
+  ///
+  /// In en, this message translates to:
+  /// **'Receivables and payables'**
+  String get featureReceivables;
+
+  /// No description provided for @featureReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get featureReports;
 
   /// No description provided for @fieldEmail.
   ///
