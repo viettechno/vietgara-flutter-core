@@ -61,11 +61,11 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get errorEmailTaken => 'This e-mail is already registered.';
 
   @override
-  String get errorFeatureNotInPlan =>
-      'This feature is not included in your plan.';
+  String get errorFailedPrecondition => 'This cannot be done right now.';
 
   @override
-  String get errorFailedPrecondition => 'This cannot be done right now.';
+  String get errorFeatureNotInPlan =>
+      'This feature is not included in your plan.';
 
   @override
   String get errorGarageAccessDenied => 'You have no access to this garage.';

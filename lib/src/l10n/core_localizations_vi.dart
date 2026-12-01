@@ -61,11 +61,11 @@ class CoreLocalizationsVi extends CoreLocalizations {
   String get errorEmailTaken => 'Email đã được đăng ký.';
 
   @override
-  String get errorFeatureNotInPlan =>
-      'Gói dịch vụ hiện tại chưa có tính năng này. Chủ gara có thể nâng cấp gói.';
+  String get errorFailedPrecondition => 'Không thể thực hiện thao tác lúc này.';
 
   @override
-  String get errorFailedPrecondition => 'Không thể thực hiện thao tác lúc này.';
+  String get errorFeatureNotInPlan =>
+      'Gói dịch vụ hiện tại chưa có tính năng này. Chủ gara có thể nâng cấp gói.';
 
   @override
   String get errorGarageAccessDenied => 'Bạn không có quyền truy cập gara này.';

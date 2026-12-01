@@ -10,7 +10,7 @@ Plan features (Release 12.1, FR-LIC-11, UI Design Spec 3.12); needs vietgara-pro
 - `planFeaturesProvider` and `changePlanActionProvider` are overridden by each app, which owns the garage context: the first with the selected garage's features (null while unknown, locked or failed: nothing is hidden then), the second with the owner's "Change plan" action (null for staff).
 - `FeatureGate(feature, child, hint)` for a route or a section, and `UpgradeHint`: "This feature is not included in your plan." with a **Change plan** button for the owner, "Ask the garage owner to change the plan." and no button for staff.
 - `ErrorView` (so `AsyncBody`) shows the `UpgradeHint` for `402 FEATURE_NOT_IN_PLAN`; `errorText` translates the code. This replaces the owner app's own string.
-- `ApiClient.onLicenseError` is called with every `FEATURE_NOT_IN_PLAN`, `SUBSCRIPTION_*` and `PLAN_*` answer (`ApiException.isLicenseError`), so an app can reload the entitlements.
+- `ApiClient.onLicenseError` is called with every `FEATURE_NOT_IN_PLAN`, `SUBSCRIPTION_*`, `PLAN_LIMIT_REACHED` and `PLAN_NOT_AVAILABLE` answer (`ApiException.isLicenseError`), so an app can reload the entitlements.
 - Strings (EN/VI): `errorFeatureNotInPlan`, `featureAskOwner`, `actionChangePlan`, `featureInventory`, `featureReceivables`, `featureReports`.
 
 ## v0.13.1 — 2026-11-29

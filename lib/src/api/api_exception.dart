@@ -55,7 +55,8 @@ class ApiException implements Exception {
   bool get isLicenseError =>
       isFeatureNotInPlan ||
       code.startsWith('SUBSCRIPTION_') ||
-      code.startsWith('PLAN_');
+      code == 'PLAN_LIMIT_REACHED' ||
+      code == 'PLAN_NOT_AVAILABLE';
 
   /// The issue reported for [field], if any.
   String? fieldIssue(String field) {

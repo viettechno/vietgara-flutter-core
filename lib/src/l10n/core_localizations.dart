@@ -200,17 +200,17 @@ abstract class CoreLocalizations {
   /// **'This e-mail is already registered.'**
   String get errorEmailTaken;
 
-  /// No description provided for @errorFeatureNotInPlan.
-  ///
-  /// In en, this message translates to:
-  /// **'This feature is not included in your plan.'**
-  String get errorFeatureNotInPlan;
-
   /// No description provided for @errorFailedPrecondition.
   ///
   /// In en, this message translates to:
   /// **'This cannot be done right now.'**
   String get errorFailedPrecondition;
+
+  /// No description provided for @errorFeatureNotInPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is not included in your plan.'**
+  String get errorFeatureNotInPlan;
 
   /// No description provided for @errorGarageAccessDenied.
   ///

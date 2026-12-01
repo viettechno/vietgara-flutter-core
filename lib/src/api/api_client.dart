@@ -151,7 +151,13 @@ class ApiClient {
 
   ApiException _failure(http.Response response, Object? body) {
     final error = ApiException.fromBody(response.statusCode, body);
-    if (error.isLicenseError) onLicenseError?.call(error);
+    if (error.isLicenseError) {
+      try {
+        onLicenseError?.call(error);
+      } catch (_) {
+        // The caller must get the API's answer, not the hook's failure.
+      }
+    }
     return error;
   }
 
