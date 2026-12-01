@@ -2,6 +2,17 @@
 
 Versions are git tags (`vX.Y.Z`), following semantic versioning. Apps pin one in their `pubspec.yaml`; see the README.
 
+## v0.14.0 — 2026-12-02
+
+Plan features (Release 12.1, FR-LIC-11, UI Design Spec 3.12); needs vietgara-proto v1.33.0 and backend v1.39.0.
+
+- `PlanFeature` (the codes `FEATURE_INVENTORY`, `FEATURE_RECEIVABLES`, `FEATURE_REPORTS` and `PlanFeature.label`, which falls back to the code), `PlanFeatures` (the included features of `GET /api/v1/garages/{garageId}/entitlements`, with `includes`) and `hasFeatureProvider`.
+- `planFeaturesProvider` and `changePlanActionProvider` are overridden by each app, which owns the garage context: the first with the selected garage's features (null while unknown, locked or failed: nothing is hidden then), the second with the owner's "Change plan" action (null for staff).
+- `FeatureGate(feature, child, hint)` for a route or a section, and `UpgradeHint`: "This feature is not included in your plan." with a **Change plan** button for the owner, "Ask the garage owner to change the plan." and no button for staff.
+- `ErrorView` (so `AsyncBody`) shows the `UpgradeHint` for `402 FEATURE_NOT_IN_PLAN`; `errorText` translates the code. This replaces the owner app's own string.
+- `ApiClient.onLicenseError` is called with every `FEATURE_NOT_IN_PLAN`, `SUBSCRIPTION_*`, `PLAN_LIMIT_REACHED` and `PLAN_NOT_AVAILABLE` answer (`ApiException.isLicenseError`), so an app can reload the entitlements.
+- Strings (EN/VI): `errorFeatureNotInPlan`, `featureAskOwner`, `actionChangePlan`, `featureInventory`, `featureReceivables`, `featureReports`.
+
 ## v0.13.1 — 2026-11-29
 
 - `HelpButton` on a screen pushed with `Navigator` (a `MaterialPageRoute`, not a GoRouter page) no longer freezes the app: `GoRouterState.of` loops forever there inside a `StatefulShellRoute` branch (go_router 18.1.4). The button no longer uses it: on tap it reads the router's configuration (the screen on top of a `context.push`, else the router's location), so such a screen opens the guide page of the location under it.

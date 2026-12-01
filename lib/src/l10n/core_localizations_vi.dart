@@ -21,6 +21,9 @@ class CoreLocalizationsVi extends CoreLocalizations {
   String get actionCancel => 'Huỷ';
 
   @override
+  String get actionChangePlan => 'Đổi gói';
+
+  @override
   String get actionConfirm => 'Xác nhận';
 
   @override
@@ -59,6 +62,10 @@ class CoreLocalizationsVi extends CoreLocalizations {
 
   @override
   String get errorFailedPrecondition => 'Không thể thực hiện thao tác lúc này.';
+
+  @override
+  String get errorFeatureNotInPlan =>
+      'Gói dịch vụ hiện tại chưa có tính năng này. Chủ gara có thể nâng cấp gói.';
 
   @override
   String get errorGarageAccessDenied => 'Bạn không có quyền truy cập gara này.';
@@ -155,6 +162,18 @@ class CoreLocalizationsVi extends CoreLocalizations {
 
   @override
   String get errorValidation => 'Vui lòng kiểm tra lại thông tin.';
+
+  @override
+  String get featureAskOwner => 'Hãy nhờ chủ gara đổi gói dịch vụ.';
+
+  @override
+  String get featureInventory => 'Kho';
+
+  @override
+  String get featureReceivables => 'Công nợ';
+
+  @override
+  String get featureReports => 'Báo cáo';
 
   @override
   String get fieldEmail => 'Email';

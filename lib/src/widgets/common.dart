@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../api/api_exception.dart';
 import '../error_text.dart';
 import '../format.dart';
 import '../l10n/core_localizations.dart';
+import '../license/feature_gate.dart';
 import '../theme.dart';
 import 'vg.dart';
 
@@ -82,12 +84,20 @@ class ErrorView extends StatelessWidget {
   final VoidCallback? onRetry;
 
   @override
-  Widget build(BuildContext context) => MessageView(
-    error: true,
-    message: errorText(context.coreL10n, error),
-    actionLabel: context.coreL10n.actionRetry,
-    onAction: onRetry,
-  );
+  Widget build(BuildContext context) {
+    final failure = error;
+    // A feature the plan lacks is not an error to retry: show the upgrade
+    // hint, as a gated page does.
+    if (failure is ApiException && failure.isFeatureNotInPlan) {
+      return const UpgradeHint();
+    }
+    return MessageView(
+      error: true,
+      message: errorText(context.coreL10n, failure),
+      actionLabel: context.coreL10n.actionRetry,
+      onAction: onRetry,
+    );
+  }
 }
 
 /// Renders an [AsyncValue]: skeleton rows while loading, an [ErrorView] with a

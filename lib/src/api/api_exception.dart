@@ -47,6 +47,17 @@ class ApiException implements Exception {
   final String message;
   final List<ApiErrorDetail> details;
 
+  /// The plan does not include the feature (`402 FEATURE_NOT_IN_PLAN`).
+  bool get isFeatureNotInPlan => code == 'FEATURE_NOT_IN_PLAN';
+
+  /// The answer depends on the owner's plan: a feature the plan lacks, or a
+  /// subscription or plan limit. The garage's entitlements may be stale.
+  bool get isLicenseError =>
+      isFeatureNotInPlan ||
+      code.startsWith('SUBSCRIPTION_') ||
+      code == 'PLAN_LIMIT_REACHED' ||
+      code == 'PLAN_NOT_AVAILABLE';
+
   /// The issue reported for [field], if any.
   String? fieldIssue(String field) {
     for (final detail in details) {

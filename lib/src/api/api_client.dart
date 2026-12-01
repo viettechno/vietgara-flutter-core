@@ -40,6 +40,11 @@ class ApiClient {
   /// elsewhere, refresh token expired or revoked).
   void Function()? onSessionExpired;
 
+  /// Called with each error answer that depends on the owner's plan
+  /// (`FEATURE_NOT_IN_PLAN`, `SUBSCRIPTION_*`, `PLAN_*`), so an app can
+  /// reload the garage's entitlements.
+  void Function(ApiException error)? onLicenseError;
+
   /// The tokens of the stored session, if any (read once from the store).
   Future<Tokens?> tokens() async {
     if (!_loaded) {
@@ -108,7 +113,7 @@ class ApiClient {
   }) async {
     final response = await _send(method, path, accept: '*/*', body: body);
     if (response.statusCode >= 400) {
-      throw ApiException.fromBody(response.statusCode, _decode(response));
+      throw _failure(response, _decode(response));
     }
     return response.bodyBytes;
   }
@@ -140,10 +145,20 @@ class ApiClient {
       headers: headers,
     );
     final decoded = _decode(response);
-    if (response.statusCode >= 400) {
-      throw ApiException.fromBody(response.statusCode, decoded);
-    }
+    if (response.statusCode >= 400) throw _failure(response, decoded);
     return decoded is Json ? decoded : const {};
+  }
+
+  ApiException _failure(http.Response response, Object? body) {
+    final error = ApiException.fromBody(response.statusCode, body);
+    if (error.isLicenseError) {
+      try {
+        onLicenseError?.call(error);
+      } catch (_) {
+        // The caller must get the API's answer, not the hook's failure.
+      }
+    }
+    return error;
   }
 
   Future<http.Response> _send(
