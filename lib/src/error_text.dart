@@ -64,6 +64,10 @@ String errorText(CoreLocalizations l10n, Object? error) {
     'INVITATION_EXPIRED' => l10n.errorInvitationExpired,
     'PLAN_CODE_TAKEN' => l10n.errorPlanCodeTaken,
     'IDEMPOTENCY_KEY_REUSED' => l10n.errorIdempotencyKeyReused,
+    'BOOKING_SLOT_FULL' => l10n.errorBookingSlotFull,
+    'BOOKING_INVALID_TRANSITION' => l10n.errorBookingInvalidTransition,
+    'CUSTOMER_EMAIL_EXISTS' => l10n.errorCustomerEmailExists,
+    'JOB_INACTIVE' => l10n.errorJobInactive,
     _ => error.message.isNotEmpty ? error.message : l10n.errorGeneric,
   };
 }
