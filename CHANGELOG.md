@@ -2,6 +2,13 @@
 
 Versions are git tags (`vX.Y.Z`), following semantic versioning. Apps pin one in their `pubspec.yaml`; see the README.
 
+## v0.15.0 — 2026-12-04
+
+Booking Foundation (Release 14.0); needs vietgara-proto v1.35.0 and backend v1.42.0.
+
+- `PlanFeature.booking` (`FEATURE_BOOKING`) with its label: "Booking" (EN), "Đặt lịch" (VI), so the plan form of the admin app and the owner app's upgrade hint name it. Strings: `featureBooking`.
+- `errorText` translates `BOOKING_SLOT_FULL`, `BOOKING_INVALID_TRANSITION`, `CUSTOMER_EMAIL_EXISTS` and `JOB_INACTIVE` (strings `errorBookingSlotFull`, `errorBookingInvalidTransition`, `errorCustomerEmailExists`, `errorJobInactive`).
+
 ## v0.14.0 — 2026-12-02
 
 Plan features (Release 12.1, FR-LIC-11, UI Design Spec 3.12); needs vietgara-proto v1.33.0 and backend v1.39.0.

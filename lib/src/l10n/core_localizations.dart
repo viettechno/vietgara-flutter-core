@@ -164,6 +164,30 @@ abstract class CoreLocalizations {
   /// **'This user is suspended.'**
   String get errorUserSuspended;
 
+  /// No description provided for @errorBookingInvalidTransition.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking cannot change that way now. Reload it and check its status.'**
+  String get errorBookingInvalidTransition;
+
+  /// No description provided for @errorBookingSlotFull.
+  ///
+  /// In en, this message translates to:
+  /// **'This time slot is full.'**
+  String get errorBookingSlotFull;
+
+  /// No description provided for @errorCustomerEmailExists.
+  ///
+  /// In en, this message translates to:
+  /// **'Another customer of this garage already has this e-mail.'**
+  String get errorCustomerEmailExists;
+
+  /// No description provided for @errorJobInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'A selected job is no longer active.'**
+  String get errorJobInactive;
+
   /// No description provided for @errorAlreadyExists.
   ///
   /// In en, this message translates to:
@@ -403,6 +427,12 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Reports'**
   String get featureReports;
+
+  /// No description provided for @featureBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking'**
+  String get featureBooking;
 
   /// No description provided for @fieldEmail.
   ///

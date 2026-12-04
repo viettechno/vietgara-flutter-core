@@ -42,6 +42,20 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get errorUserSuspended => 'This user is suspended.';
 
   @override
+  String get errorBookingInvalidTransition =>
+      'This booking cannot change that way now. Reload it and check its status.';
+
+  @override
+  String get errorBookingSlotFull => 'This time slot is full.';
+
+  @override
+  String get errorCustomerEmailExists =>
+      'Another customer of this garage already has this e-mail.';
+
+  @override
+  String get errorJobInactive => 'A selected job is no longer active.';
+
+  @override
   String get errorAlreadyExists => 'This already exists.';
 
   @override
@@ -173,6 +187,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get featureReports => 'Reports';
+
+  @override
+  String get featureBooking => 'Booking';
 
   @override
   String get fieldEmail => 'E-mail';

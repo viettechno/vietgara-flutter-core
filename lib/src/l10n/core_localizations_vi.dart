@@ -42,6 +42,20 @@ class CoreLocalizationsVi extends CoreLocalizations {
   String get errorUserSuspended => 'Người dùng đang bị tạm khoá.';
 
   @override
+  String get errorBookingInvalidTransition =>
+      'Lịch đặt này không thể thực hiện thao tác đó lúc này. Hãy tải lại và kiểm tra trạng thái.';
+
+  @override
+  String get errorBookingSlotFull => 'Khung giờ này đã đầy.';
+
+  @override
+  String get errorCustomerEmailExists =>
+      'Một khách hàng khác của gara đã dùng email này.';
+
+  @override
+  String get errorJobInactive => 'Một dịch vụ đã chọn không còn hoạt động.';
+
+  @override
   String get errorAlreadyExists => 'Dữ liệu đã tồn tại.';
 
   @override
@@ -174,6 +188,9 @@ class CoreLocalizationsVi extends CoreLocalizations {
 
   @override
   String get featureReports => 'Báo cáo';
+
+  @override
+  String get featureBooking => 'Đặt lịch';
 
   @override
   String get fieldEmail => 'Email';

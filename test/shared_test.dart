@@ -67,6 +67,20 @@ void main() {
       expect(
         errorText(
           l10n,
+          const ApiException(status: 409, code: 'BOOKING_SLOT_FULL'),
+        ),
+        'This time slot is full.',
+      );
+      expect(
+        errorText(
+          l10n,
+          const ApiException(status: 409, code: 'CUSTOMER_EMAIL_EXISTS'),
+        ),
+        'Another customer of this garage already has this e-mail.',
+      );
+      expect(
+        errorText(
+          l10n,
           const ApiException(status: 409, code: 'CREDIT_EXPIRED'),
         ),
         'Credit in this quote expired while it was awaiting review. Cancel this request and create a new quote.',
