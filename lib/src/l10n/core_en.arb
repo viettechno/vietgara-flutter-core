@@ -51,6 +51,7 @@
   "featureInventory": "Inventory",
   "featureReceivables": "Receivables and payables",
   "featureReports": "Reports",
+  "featureBooking": "Booking",
   "fieldEmail": "E-mail",
   "fieldFullName": "Full name",
   "fieldNewPassword": "New password",

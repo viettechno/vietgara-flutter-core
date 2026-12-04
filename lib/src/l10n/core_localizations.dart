@@ -404,6 +404,12 @@ abstract class CoreLocalizations {
   /// **'Reports'**
   String get featureReports;
 
+  /// No description provided for @featureBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking'**
+  String get featureBooking;
+
   /// No description provided for @fieldEmail.
   ///
   /// In en, this message translates to:

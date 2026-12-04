@@ -12,6 +12,7 @@ abstract final class PlanFeature {
   static const inventory = 'FEATURE_INVENTORY';
   static const receivables = 'FEATURE_RECEIVABLES';
   static const reports = 'FEATURE_REPORTS';
+  static const booking = 'FEATURE_BOOKING';
 
   /// The label of [code] in the UI language, or the code itself when this
   /// app does not know it (the catalogue comes from the server).
@@ -19,6 +20,7 @@ abstract final class PlanFeature {
     inventory => l10n.featureInventory,
     receivables => l10n.featureReceivables,
     reports => l10n.featureReports,
+    booking => l10n.featureBooking,
     _ => code,
   };
 }

@@ -176,6 +176,9 @@ class CoreLocalizationsVi extends CoreLocalizations {
   String get featureReports => 'Báo cáo';
 
   @override
+  String get featureBooking => 'Đặt lịch';
+
+  @override
   String get fieldEmail => 'Email';
 
   @override

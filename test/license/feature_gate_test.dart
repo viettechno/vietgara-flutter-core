@@ -38,12 +38,12 @@ void main() {
   group('PlanFeatures', () {
     test('reads the included features and tolerates unknown ones', () {
       final features = PlanFeatures.fromJson({
-        'features': ['FEATURE_INVENTORY', 'FEATURE_BOOKING'],
+        'features': ['FEATURE_INVENTORY', 'FEATURE_NEW'],
       });
 
       expect(features.includes(PlanFeature.inventory), isTrue);
       expect(features.includes(PlanFeature.reports), isFalse);
-      expect(features.includes('FEATURE_BOOKING'), isTrue);
+      expect(features.includes('FEATURE_NEW'), isTrue);
     });
 
     test('no features list means none included', () {
@@ -60,7 +60,9 @@ void main() {
         'Receivables and payables',
       );
       expect(PlanFeature.label(vi, PlanFeature.reports), 'Báo cáo');
-      expect(PlanFeature.label(en, 'FEATURE_BOOKING'), 'FEATURE_BOOKING');
+      expect(PlanFeature.label(en, PlanFeature.booking), 'Booking');
+      expect(PlanFeature.label(vi, PlanFeature.booking), 'Đặt lịch');
+      expect(PlanFeature.label(en, 'FEATURE_NEW'), 'FEATURE_NEW');
     });
   });
 

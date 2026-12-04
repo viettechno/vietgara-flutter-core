@@ -175,6 +175,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get featureReports => 'Reports';
 
   @override
+  String get featureBooking => 'Booking';
+
+  @override
   String get fieldEmail => 'E-mail';
 
   @override
