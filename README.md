@@ -114,3 +114,16 @@ flutter test
 ```
 
 The same checks run in GitHub Actions. `flutter gen-l10n` regenerates `lib/src/l10n/core_localizations*.dart` from the `.arb` files. The generated files are committed, because apps do not generate a dependency's localizations.
+
+## Make targets
+
+A `Makefile` wraps the commands above; `make` lists the targets. There is nothing to run or build here: the package is used by the apps.
+
+| Target | Does |
+| --- | --- |
+| `make deps` | `flutter pub get` |
+| `make gen` | `flutter gen-l10n` (regenerate `lib/src/l10n/core_localizations*.dart`; commit the result) |
+| `make test`, `make analyze` | `flutter test`, `flutter analyze` |
+| `make format`, `make format-check` | `dart format .`; the same with `--output=none --set-exit-if-changed` |
+| `make check` | What CI runs: `pub get`, format check, analyze, test |
+| `make clean` | `flutter clean` |
