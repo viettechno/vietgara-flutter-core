@@ -5,6 +5,8 @@
 FLUTTER ?= flutter
 
 .DEFAULT_GOAL := help
+# `check` must run its steps in order, also under make -j.
+.NOTPARALLEL:
 .PHONY: help deps gen test analyze format format-check check clean
 
 help: ## List the targets
