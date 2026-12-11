@@ -4,7 +4,7 @@ Versions are git tags (`vX.Y.Z`), following semantic versioning. Apps pin one in
 
 ## v0.16.0 — 2026-12-11
 
-Customer Booking, staff side (Release 14.1); needs backend v1.45.0.
+Customer Booking, staff side (Release 14.1); needs vietgara-proto v1.39.0 and backend v1.45.0.
 
 - `errorText` translates `CUSTOMER_INACTIVE` (confirming a booking whose customer is deactivated): string `errorCustomerInactive`.
 
