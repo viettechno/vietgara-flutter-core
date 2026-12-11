@@ -53,6 +53,10 @@ class CoreLocalizationsEn extends CoreLocalizations {
       'Another customer of this garage already has this e-mail.';
 
   @override
+  String get errorCustomerInactive =>
+      'This customer is deactivated. Reactivate the customer first, then try again.';
+
+  @override
   String get errorJobInactive => 'A selected job is no longer active.';
 
   @override

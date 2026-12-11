@@ -53,6 +53,10 @@ class CoreLocalizationsVi extends CoreLocalizations {
       'Một khách hàng khác của gara đã dùng email này.';
 
   @override
+  String get errorCustomerInactive =>
+      'Khách hàng này đã bị vô hiệu hóa. Hãy kích hoạt lại khách hàng rồi thử lại.';
+
+  @override
   String get errorJobInactive => 'Một dịch vụ đã chọn không còn hoạt động.';
 
   @override
