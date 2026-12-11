@@ -2,6 +2,12 @@
 
 Versions are git tags (`vX.Y.Z`), following semantic versioning. Apps pin one in their `pubspec.yaml`; see the README.
 
+## v0.16.0 — 2026-12-11
+
+Customer Booking, staff side (Release 14.1); needs vietgara-proto v1.39.0 and backend v1.45.0.
+
+- `errorText` translates `CUSTOMER_INACTIVE` (confirming a booking whose customer is deactivated): string `errorCustomerInactive`.
+
 ## v0.15.0 — 2026-12-04
 
 Booking Foundation (Release 14.0); needs vietgara-proto v1.35.0 and backend v1.42.0.

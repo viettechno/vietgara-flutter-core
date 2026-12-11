@@ -74,6 +74,13 @@ void main() {
       expect(
         errorText(
           l10n,
+          const ApiException(status: 409, code: 'CUSTOMER_INACTIVE'),
+        ),
+        l10n.errorCustomerInactive,
+      );
+      expect(
+        errorText(
+          l10n,
           const ApiException(status: 409, code: 'CUSTOMER_EMAIL_EXISTS'),
         ),
         'Another customer of this garage already has this e-mail.',

@@ -182,6 +182,12 @@ abstract class CoreLocalizations {
   /// **'Another customer of this garage already has this e-mail.'**
   String get errorCustomerEmailExists;
 
+  /// No description provided for @errorCustomerInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'This customer is deactivated. Reactivate the customer first, then try again.'**
+  String get errorCustomerInactive;
+
   /// No description provided for @errorJobInactive.
   ///
   /// In en, this message translates to:

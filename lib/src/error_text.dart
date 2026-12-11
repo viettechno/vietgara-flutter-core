@@ -67,6 +67,7 @@ String errorText(CoreLocalizations l10n, Object? error) {
     'BOOKING_SLOT_FULL' => l10n.errorBookingSlotFull,
     'BOOKING_INVALID_TRANSITION' => l10n.errorBookingInvalidTransition,
     'CUSTOMER_EMAIL_EXISTS' => l10n.errorCustomerEmailExists,
+    'CUSTOMER_INACTIVE' => l10n.errorCustomerInactive,
     'JOB_INACTIVE' => l10n.errorJobInactive,
     _ => error.message.isNotEmpty ? error.message : l10n.errorGeneric,
   };
