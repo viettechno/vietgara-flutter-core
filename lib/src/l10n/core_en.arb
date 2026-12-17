@@ -16,6 +16,7 @@
   "errorBookingAlreadyConverted": "This booking was already converted to a quote or repair order.",
   "errorCustomerEmailExists": "Another customer of this garage already has this e-mail.",
   "errorCustomerInactive": "This customer is deactivated. Reactivate the customer first, then try again.",
+  "errorVehicleInactive": "This vehicle is deactivated. Reactivate it in the customer's profile first, then try again.",
   "errorJobInactive": "A selected job is no longer active.",
   "errorAlreadyExists": "This already exists.",
   "errorBadRequest": "The request is invalid.",

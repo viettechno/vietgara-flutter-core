@@ -194,6 +194,12 @@ abstract class CoreLocalizations {
   /// **'This customer is deactivated. Reactivate the customer first, then try again.'**
   String get errorCustomerInactive;
 
+  /// No description provided for @errorVehicleInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'This vehicle is deactivated. Reactivate it in the customer\'s profile first, then try again.'**
+  String get errorVehicleInactive;
+
   /// No description provided for @errorJobInactive.
   ///
   /// In en, this message translates to:

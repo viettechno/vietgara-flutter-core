@@ -2,6 +2,12 @@
 
 Versions are git tags (`vX.Y.Z`), following semantic versioning. Apps pin one in their `pubspec.yaml`; see the README.
 
+## v0.18.0 — 2026-12-18
+
+Closing Release 14.2; the reason comes from backend v1.46.2.
+
+- `errorText` translates `VEHICLE_INACTIVE` (booking or converting with a deactivated vehicle): string `errorVehicleInactive`.
+
 ## v0.17.0 — 2026-12-17
 
 Booking Lifecycle, staff side (Release 14.2); needs vietgara-proto v1.40.0 and backend v1.46.0.
