@@ -16,6 +16,7 @@
   "errorBookingAlreadyConverted": "Lịch đặt này đã được chuyển thành báo giá hoặc lệnh sửa chữa.",
   "errorCustomerEmailExists": "Một khách hàng khác của gara đã dùng email này.",
   "errorCustomerInactive": "Khách hàng này đã bị vô hiệu hóa. Hãy kích hoạt lại khách hàng rồi thử lại.",
+  "errorVehicleInactive": "Xe này đang bị ngừng hoạt động. Hãy kích hoạt lại xe trong hồ sơ khách hàng, rồi thử lại.",
   "errorJobInactive": "Một dịch vụ đã chọn không còn hoạt động.",
   "errorAlreadyExists": "Dữ liệu đã tồn tại.",
   "errorBadRequest": "Yêu cầu không hợp lệ.",
