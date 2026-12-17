@@ -74,6 +74,13 @@ void main() {
       expect(
         errorText(
           l10n,
+          const ApiException(status: 409, code: 'BOOKING_ALREADY_CONVERTED'),
+        ),
+        l10n.errorBookingAlreadyConverted,
+      );
+      expect(
+        errorText(
+          l10n,
           const ApiException(status: 409, code: 'CUSTOMER_INACTIVE'),
         ),
         l10n.errorCustomerInactive,

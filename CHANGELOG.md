@@ -2,6 +2,12 @@
 
 Versions are git tags (`vX.Y.Z`), following semantic versioning. Apps pin one in their `pubspec.yaml`; see the README.
 
+## v0.17.0 — 2026-12-17
+
+Booking Lifecycle, staff side (Release 14.2); needs vietgara-proto v1.40.0 and backend v1.46.0.
+
+- `errorText` translates `BOOKING_ALREADY_CONVERTED` (a second convert of a booking): string `errorBookingAlreadyConverted`.
+
 ## v0.16.0 — 2026-12-11
 
 Customer Booking, staff side (Release 14.1); needs vietgara-proto v1.39.0 and backend v1.45.0.

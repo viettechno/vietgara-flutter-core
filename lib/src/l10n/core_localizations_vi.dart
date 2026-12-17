@@ -49,6 +49,10 @@ class CoreLocalizationsVi extends CoreLocalizations {
   String get errorBookingSlotFull => 'Khung giờ này đã đầy.';
 
   @override
+  String get errorBookingAlreadyConverted =>
+      'Lịch đặt này đã được chuyển thành báo giá hoặc lệnh sửa chữa.';
+
+  @override
   String get errorCustomerEmailExists =>
       'Một khách hàng khác của gara đã dùng email này.';
 

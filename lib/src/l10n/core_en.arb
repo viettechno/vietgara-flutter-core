@@ -13,6 +13,7 @@
   "errorUserSuspended": "This user is suspended.",
   "errorBookingInvalidTransition": "This booking cannot change that way now. Reload it and check its status.",
   "errorBookingSlotFull": "This time slot is full.",
+  "errorBookingAlreadyConverted": "This booking was already converted to a quote or repair order.",
   "errorCustomerEmailExists": "Another customer of this garage already has this e-mail.",
   "errorCustomerInactive": "This customer is deactivated. Reactivate the customer first, then try again.",
   "errorJobInactive": "A selected job is no longer active.",

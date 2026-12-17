@@ -176,6 +176,12 @@ abstract class CoreLocalizations {
   /// **'This time slot is full.'**
   String get errorBookingSlotFull;
 
+  /// No description provided for @errorBookingAlreadyConverted.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking was already converted to a quote or repair order.'**
+  String get errorBookingAlreadyConverted;
+
   /// No description provided for @errorCustomerEmailExists.
   ///
   /// In en, this message translates to:

@@ -13,6 +13,7 @@
   "errorUserSuspended": "Người dùng đang bị tạm khoá.",
   "errorBookingInvalidTransition": "Lịch đặt này không thể thực hiện thao tác đó lúc này. Hãy tải lại và kiểm tra trạng thái.",
   "errorBookingSlotFull": "Khung giờ này đã đầy.",
+  "errorBookingAlreadyConverted": "Lịch đặt này đã được chuyển thành báo giá hoặc lệnh sửa chữa.",
   "errorCustomerEmailExists": "Một khách hàng khác của gara đã dùng email này.",
   "errorCustomerInactive": "Khách hàng này đã bị vô hiệu hóa. Hãy kích hoạt lại khách hàng rồi thử lại.",
   "errorJobInactive": "Một dịch vụ đã chọn không còn hoạt động.",

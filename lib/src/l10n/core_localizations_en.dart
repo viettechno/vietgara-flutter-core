@@ -49,6 +49,10 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get errorBookingSlotFull => 'This time slot is full.';
 
   @override
+  String get errorBookingAlreadyConverted =>
+      'This booking was already converted to a quote or repair order.';
+
+  @override
   String get errorCustomerEmailExists =>
       'Another customer of this garage already has this e-mail.';
 
