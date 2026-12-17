@@ -65,6 +65,7 @@ String errorText(CoreLocalizations l10n, Object? error) {
     'PLAN_CODE_TAKEN' => l10n.errorPlanCodeTaken,
     'IDEMPOTENCY_KEY_REUSED' => l10n.errorIdempotencyKeyReused,
     'BOOKING_SLOT_FULL' => l10n.errorBookingSlotFull,
+    'BOOKING_ALREADY_CONVERTED' => l10n.errorBookingAlreadyConverted,
     'BOOKING_INVALID_TRANSITION' => l10n.errorBookingInvalidTransition,
     'CUSTOMER_EMAIL_EXISTS' => l10n.errorCustomerEmailExists,
     'CUSTOMER_INACTIVE' => l10n.errorCustomerInactive,
