@@ -65,6 +65,18 @@ class CoreLocalizationsEn extends CoreLocalizations {
       'This vehicle is deactivated. Reactivate it in the customer\'s profile first, then try again.';
 
   @override
+  String get errorBayInUse =>
+      'This bay has upcoming bookings. Move them to another bay first, then try again.';
+
+  @override
+  String get errorBookingBayConflict =>
+      'This bay is already booked at that time. Choose another bay or time.';
+
+  @override
+  String get errorBookingTechnicianConflict =>
+      'This technician is already booked at that time. Choose another technician or time.';
+
+  @override
   String get errorJobInactive => 'A selected job is no longer active.';
 
   @override

@@ -93,6 +93,24 @@ void main() {
         l10n.errorVehicleInactive,
       );
       expect(
+        errorText(l10n, const ApiException(status: 409, code: 'BAY_IN_USE')),
+        l10n.errorBayInUse,
+      );
+      expect(
+        errorText(
+          l10n,
+          const ApiException(status: 409, code: 'BOOKING_BAY_CONFLICT'),
+        ),
+        l10n.errorBookingBayConflict,
+      );
+      expect(
+        errorText(
+          l10n,
+          const ApiException(status: 409, code: 'BOOKING_TECHNICIAN_CONFLICT'),
+        ),
+        l10n.errorBookingTechnicianConflict,
+      );
+      expect(
         errorText(
           l10n,
           const ApiException(status: 409, code: 'CUSTOMER_EMAIL_EXISTS'),

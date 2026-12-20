@@ -2,6 +2,12 @@
 
 Versions are git tags (`vX.Y.Z`), following semantic versioning. Apps pin one in their `pubspec.yaml`; see the README.
 
+## v0.19.0 — 2026-12-20
+
+Booking Resources (Release 14.3); needs vietgara-proto v1.42.0 and backend v1.47.0.
+
+- `errorText` translates `BAY_IN_USE` (deactivating a bay, or changing its type, while it has future bookings), `BOOKING_BAY_CONFLICT` and `BOOKING_TECHNICIAN_CONFLICT` (the bay or the technician is already booked over that time): strings `errorBayInUse`, `errorBookingBayConflict`, `errorBookingTechnicianConflict`.
+
 ## v0.18.0 — 2026-12-18
 
 Closing Release 14.2; the reason comes from backend v1.46.2.

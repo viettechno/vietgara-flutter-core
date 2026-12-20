@@ -200,6 +200,24 @@ abstract class CoreLocalizations {
   /// **'This vehicle is deactivated. Reactivate it in the customer\'s profile first, then try again.'**
   String get errorVehicleInactive;
 
+  /// No description provided for @errorBayInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This bay has upcoming bookings. Move them to another bay first, then try again.'**
+  String get errorBayInUse;
+
+  /// No description provided for @errorBookingBayConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This bay is already booked at that time. Choose another bay or time.'**
+  String get errorBookingBayConflict;
+
+  /// No description provided for @errorBookingTechnicianConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This technician is already booked at that time. Choose another technician or time.'**
+  String get errorBookingTechnicianConflict;
+
   /// No description provided for @errorJobInactive.
   ///
   /// In en, this message translates to:
