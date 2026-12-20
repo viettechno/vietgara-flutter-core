@@ -70,6 +70,9 @@ String errorText(CoreLocalizations l10n, Object? error) {
     'CUSTOMER_EMAIL_EXISTS' => l10n.errorCustomerEmailExists,
     'CUSTOMER_INACTIVE' => l10n.errorCustomerInactive,
     'VEHICLE_INACTIVE' => l10n.errorVehicleInactive,
+    'BAY_IN_USE' => l10n.errorBayInUse,
+    'BOOKING_BAY_CONFLICT' => l10n.errorBookingBayConflict,
+    'BOOKING_TECHNICIAN_CONFLICT' => l10n.errorBookingTechnicianConflict,
     'JOB_INACTIVE' => l10n.errorJobInactive,
     _ => error.message.isNotEmpty ? error.message : l10n.errorGeneric,
   };

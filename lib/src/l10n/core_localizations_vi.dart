@@ -65,6 +65,18 @@ class CoreLocalizationsVi extends CoreLocalizations {
       'Xe này đang bị ngừng hoạt động. Hãy kích hoạt lại xe trong hồ sơ khách hàng, rồi thử lại.';
 
   @override
+  String get errorBayInUse =>
+      'Khoang này còn lịch đặt sắp tới. Hãy chuyển các lịch đó sang khoang khác trước, rồi thử lại.';
+
+  @override
+  String get errorBookingBayConflict =>
+      'Khoang này đã có lịch vào thời điểm đó. Hãy chọn khoang hoặc giờ khác.';
+
+  @override
+  String get errorBookingTechnicianConflict =>
+      'Kỹ thuật viên này đã có lịch vào thời điểm đó. Hãy chọn kỹ thuật viên hoặc giờ khác.';
+
+  @override
   String get errorJobInactive => 'Một dịch vụ đã chọn không còn hoạt động.';
 
   @override
